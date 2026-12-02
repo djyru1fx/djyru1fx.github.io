@@ -1,0 +1,1302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>洞穴俱乐部_地下音乐现场_独立乐队与创作社区</title>
+<meta name="description" content="洞穴俱乐部官方网站，深耕地下音乐现场与独立创作的视频品牌平台，为乐队、DJ与创作者提供高品质正版内容生态与社区陪伴。">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161a1d'/%3E%3Ccircle cx='32' cy='30' r='14' fill='none' stroke='%23ff5b39' stroke-width='4'/%3E%3Crect x='14' y='46' width='36' height='5' rx='2.5' fill='%23e8e4dc'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#161a1d;
+  --ink-2:#20262b;
+  --paper:#f3f1ec;
+  --card:#ffffff;
+  --line:#d9d5cc;
+  --acid:#ff5b39;
+  --acid-2:#ffb02e;
+  --teal:#1f6f6b;
+  --text:#232a2f;
+  --muted:#66707a;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(22,26,29,.10);
+  --head-h:52px;
+  --headbar-h:44px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--text);
+  background:var(--paper);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0 0 .5em;line-height:1.3;font-weight:800;letter-spacing:.2px}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+button{font-family:inherit;cursor:pointer}
+:target{scroll-margin-top:calc(var(--headbar-h) + 74px)}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.small{font-size:13px;color:var(--muted)}
+.tag{
+  display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;
+  padding:2px 9px;border-radius:999px;background:rgba(255,91,57,.12);color:#c93a1d;
+  border:1px solid rgba(255,91,57,.28);
+}
+.tag.g{background:rgba(31,111,107,.10);color:#175a56;border-color:rgba(31,111,107,.28)}
+.tag.k{background:rgba(22,26,29,.06);color:#3a4248;border-color:rgba(22,26,29,.16)}
+
+/* ============ 公告条 + 页头 吸顶 ============ */
+.stick{
+  position:sticky;top:0;z-index:80;
+  box-shadow:0 6px 18px rgba(22,26,29,.08);
+}
+.notice{
+  height:var(--headbar-h);display:flex;align-items:center;
+  background:linear-gradient(90deg,#161a1d,#2a3138 60%,#3a1f18);
+  color:#f6f2ea;font-size:13px;overflow:hidden;
+}
+.notice .wrap{display:flex;align-items:center;gap:12px;width:min(1180px,94vw)}
+.notice b{color:var(--acid-2);font-weight:800;flex:none}
+.notice .nw{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notice .nw span{opacity:.55;margin:0 8px}
+.notice a{flex:none;font-weight:700;color:#fff;border-bottom:1px solid var(--acid);padding-bottom:1px;white-space:nowrap}
+header.site{
+  background:rgba(243,241,236,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.hbar{
+  min-height:var(--head-h);display:flex;align-items:center;gap:20px;
+  width:min(1180px,94vw);margin:0 auto;padding:8px 0;
+}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo .mark{
+  width:36px;height:36px;border-radius:10px;background:var(--ink);
+  display:grid;place-items:center;flex:none;
+}
+.logo .mark span{width:16px;height:16px;border:3px solid var(--acid);border-radius:50%;display:block}
+.logo strong{font-size:18px;letter-spacing:1px;line-height:1.1;display:block}
+.logo em{font-style:normal;font-size:10.5px;letter-spacing:2.6px;color:var(--muted);display:block}
+nav.main{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav.main a{
+  font-size:14px;font-weight:600;padding:7px 11px;border-radius:8px;color:#3a4248;
+  transition:background .18s,color .18s;
+}
+nav.main a:hover{background:rgba(255,91,57,.12);color:#c93a1d}
+.hsearch{position:relative;flex:none;display:flex;align-items:center}
+.hsearch input{
+  width:190px;padding:8px 12px 8px 32px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:13px;outline:none;transition:border-color .18s,box-shadow .18s;
+}
+.hsearch input:focus{border-color:var(--acid);box-shadow:0 0 0 3px rgba(255,91,57,.14)}
+.hsearch .ico{position:absolute;left:11px;font-size:13px;color:var(--muted);pointer-events:none}
+.searchpanel{
+  position:absolute;top:46px;right:0;width:330px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;box-shadow:var(--shadow);padding:10px;display:none;z-index:90;
+}
+.searchpanel.on{display:block}
+.searchpanel p{font-size:12px;color:var(--muted);margin:0 0 8px}
+.searchpanel li{padding:7px 9px;border-radius:8px;font-size:13.5px;cursor:pointer}
+.searchpanel li:hover{background:rgba(255,91,57,.1)}
+.searchpanel li b{color:#c93a1d}
+.burger{display:none;width:40px;height:38px;border:1px solid var(--line);background:#fff;border-radius:9px;font-size:17px;line-height:1}
+.mobnav{display:none;border-top:1px solid var(--line);background:#fbfaf7;padding:8px 0 14px}
+.mobnav.on{display:block}
+.mobnav a{display:block;padding:10px 4px;font-size:14.5px;font-weight:600;border-bottom:1px dashed var(--line)}
+.mobnav .msearch{margin:10px 0 4px;display:flex;gap:8px}
+.mobnav .msearch input{flex:1;padding:9px 12px;border-radius:9px;border:1px solid var(--line);font-size:14px}
+
+/* ============ HERO 6:4 左文右图 ============ */
+.hero{padding:38px 0 30px;background:
+  radial-gradient(1000px 380px at 88% -10%,rgba(255,91,57,.16),transparent 62%),
+  radial-gradient(760px 340px at 4% 110%,rgba(31,111,107,.12),transparent 60%);
+}
+.heroGrid{display:grid;grid-template-columns:6fr 4fr;gap:38px;align-items:center}
+.heroCopy .kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;
+  letter-spacing:1.6px;color:#c93a1d;text-transform:uppercase;margin-bottom:14px;
+}
+.heroCopy .kicker::before{content:"";width:26px;height:2px;background:var(--acid)}
+h1{
+  font-size:clamp(30px,4.4vw,52px);letter-spacing:-1px;color:var(--ink);margin-bottom:14px;
+}
+h1 .hl{
+  background:linear-gradient(180deg,transparent 62%,rgba(255,91,57,.42) 62%);
+  padding:0 4px;
+}
+.heroLead{font-size:16.5px;color:#3f4850;max-width:36em;margin-bottom:16px}
+.heroIntro{font-size:14.5px;color:#4b545c;border-left:3px solid var(--acid);padding:2px 0 2px 14px;max-width:38em}
+.stats{display:flex;gap:0;margin:22px 0 20px;flex-wrap:wrap}
+.stats div{padding:0 20px;border-left:1px solid var(--line)}
+.stats div:first-child{padding-left:0;border-left:0}
+.stats b{display:block;font-size:26px;line-height:1.1;color:var(--ink);letter-spacing:-.5px}
+.stats b i{font-style:normal;font-size:13px;color:var(--acid);margin-left:2px;font-weight:700}
+.stats span{font-size:12px;color:var(--muted);letter-spacing:.4px}
+.heroBtns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:700;border:1px solid transparent;transition:transform .16s,box-shadow .16s,background .16s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(22,26,29,.22)}
+.btn.p:hover{background:#000}
+.btn.s{background:transparent;color:var(--ink);border-color:#bdb8ad}
+.btn.s:hover{border-color:var(--ink);background:#fff}
+.btn.a{background:var(--acid);color:#fff}
+.heroArt{position:relative}
+.heroArt .frame{
+  border-radius:18px;overflow:hidden;box-shadow:0 22px 50px rgba(22,26,29,.28);
+  border:1px solid rgba(22,26,29,.1);background:#101418;
+}
+.heroArt img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.heroArt .cap{
+  position:relative;margin-top:-30px;margin-left:14px;margin-right:34px;background:#fff;
+  border-radius:12px;padding:11px 14px;box-shadow:var(--shadow);font-size:12.5px;color:#3b444b;
+}
+.heroArt .cap b{color:#c93a1d}
+.playdot{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:62px;height:62px;border-radius:50%;background:rgba(255,91,57,.92);
+  display:grid;place-items:center;color:#fff;font-size:19px;box-shadow:0 8px 24px rgba(0,0,0,.35);
+  cursor:pointer;border:2px solid rgba(255,255,255,.6);transition:transform .2s;
+}
+.playdot:hover{transform:translate(-50%,-50%) scale(1.08)}
+
+/* ============ 通用 section ============ */
+section.blk{padding:44px 0}
+section.blk:nth-of-type(even){background:#fbfaf7}
+.secHead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px;flex-wrap:wrap}
+.secHead .t h2{margin-bottom:6px;font-size:clamp(21px,2.5vw,29px);color:var(--ink)}
+.secHead .t h2::before{
+  content:"";display:inline-block;width:9px;height:9px;background:var(--acid);
+  border-radius:2px;margin-right:10px;transform:translateY(-3px) rotate(45deg);
+}
+.secHead .t p{margin:0;font-size:14px;color:var(--muted);max-width:52em}
+.secHead .more{font-size:13px;font-weight:700;color:#c93a1d;white-space:nowrap}
+
+/* ============ 专题 ============ */
+.focus{display:grid;grid-template-columns:5fr 7fr;gap:26px;align-items:start}
+.focusCard{
+  background:var(--ink);color:#f4f1ea;border-radius:var(--radius);padding:24px;position:relative;overflow:hidden;
+}
+.focusCard::after{
+  content:"";position:absolute;right:-60px;bottom:-60px;width:190px;height:190px;border-radius:50%;
+  border:22px solid rgba(255,91,57,.35);
+}
+.focusCard h3{font-size:22px;margin-bottom:8px}
+.focusCard p{font-size:13.8px;color:#c9cdd1}
+.focusCard .metaline{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.focusCard .metaline .tag{background:rgba(255,255,255,.1);color:#f0ede6;border-color:rgba(255,255,255,.24)}
+.focusList{display:grid;gap:12px}
+.fitem{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
+  transition:box-shadow .18s,transform .18s,border-color .18s;
+}
+.fitem:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:#c9c3b7}
+.fitem .num{font-size:20px;font-weight:800;color:#c3beb3;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.fitem h4{margin:0 0 3px;font-size:15.5px}
+.fitem p{margin:0;font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fitem .go{font-size:12px;font-weight:700;color:#c93a1d;white-space:nowrap}
+
+/* ============ 视频区 单列图文列表 ============ */
+.vlist{display:grid;gap:16px}
+.vrow{
+  display:grid;grid-template-columns:230px 1fr;gap:20px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);padding:16px;
+  transition:box-shadow .2s,transform .2s;
+}
+.vrow:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.vthumb{position:relative;border-radius:10px;overflow:hidden;background:#1b2025}
+.vthumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vthumb .dur{
+  position:absolute;right:7px;bottom:7px;background:rgba(10,12,14,.82);color:#fff;
+  font-size:11.5px;padding:1px 7px;border-radius:5px;font-variant-numeric:tabular-nums;
+}
+.vthumb .pico{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;
+  border-radius:50%;background:rgba(255,91,57,.9);color:#fff;display:grid;place-items:center;
+  font-size:14px;opacity:0;transition:opacity .2s;border:2px solid rgba(255,255,255,.55);
+}
+.vrow:hover .vthumb .pico{opacity:1}
+.vbody{min-width:0}
+.vbody h3{font-size:17.5px;margin-bottom:6px}
+.vbody .vsum{font-size:13.5px;color:#525c64;margin-bottom:9px}
+.vmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.vdata{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.vdata .au{display:flex;align-items:center;gap:6px;font-weight:700;color:#37414a}
+.vdata .au .av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;font-weight:800}
+.vacts{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.iact{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;
+  font-size:12.5px;font-weight:700;color:#4a535b;display:inline-flex;align-items:center;gap:5px;
+  transition:all .16s;
+}
+.iact:hover{border-color:var(--acid);color:#c93a1d}
+.iact.liked{background:rgba(255,91,57,.12);border-color:rgba(255,91,57,.5);color:#c93a1d}
+.iact.saved{border-color:var(--teal);color:var(--teal);background:rgba(31,111,107,.08)}
+.iact .cnt{font-variant-numeric:tabular-nums}
+
+/* 文字条目小列表 */
+.txtlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.txtitem{
+  background:#fff;border:1px solid var(--line);border-left:3px solid var(--acid);border-radius:10px;
+  padding:13px 15px;transition:transform .16s,box-shadow .16s;
+}
+.txtitem:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.txtitem h3{font-size:15px;margin-bottom:5px}
+.txtitem p{font-size:12.8px;color:var(--muted);margin:0 0 7px}
+.txtitem .row{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);flex-wrap:wrap}
+
+/* ============ 深度解析 图文 ============ */
+.deepGrid{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:start}
+.deepGrid article h3{font-size:18px;margin-top:22px;color:var(--ink)}
+.deepGrid article h3:first-child{margin-top:0}
+.deepGrid article h3::after{
+  content:"";display:block;width:40px;height:2px;background:var(--acid);margin-top:7px;
+}
+.deepGrid article p{font-size:14.5px;color:#3d464e}
+.deepSide{display:grid;gap:16px}
+.deepSide figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.deepSide figure img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover}
+.deepSide figcaption{padding:10px 13px;font-size:12.5px;color:var(--muted)}
+.klist{background:#fff;border:1px dashed #c8c2b6;border-radius:12px;padding:16px}
+.klist h4{font-size:14.5px;margin-bottom:10px}
+.klist li{
+  font-size:13.3px;color:#4a535b;padding:7px 0 7px 22px;position:relative;border-bottom:1px dashed #e6e2d9;
+}
+.klist li:last-child{border-bottom:0}
+.klist li::before{
+  content:"▸";position:absolute;left:2px;color:var(--acid);font-weight:800;
+}
+
+/* ============ 作者区 双列简介 ============ */
+.authGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.author{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+  display:grid;grid-template-columns:auto 1fr;gap:14px;transition:box-shadow .18s,transform .18s;
+}
+.author:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.author .av{
+  width:54px;height:54px;border-radius:14px;display:grid;place-items:center;color:#fff;
+  font-size:20px;font-weight:800;flex:none;
+}
+.author h3{font-size:16.5px;margin-bottom:3px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.author .field{font-size:12.5px;color:#c93a1d;font-weight:700;margin-bottom:7px}
+.author p{font-size:13px;color:#525c64;margin:0 0 9px}
+.author .anums{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.author .anums b{color:var(--ink);font-size:13px}
+.author .alink{
+  border:0;background:none;color:#1f6f6b;font-size:12.5px;font-weight:800;padding:0;
+  text-decoration:underline;text-underline-offset:3px;
+}
+
+/* ============ 榜单 ============ */
+.rankGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rankCard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.rankCard > h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.rankCard > h3 .badge{
+  font-size:11px;font-weight:800;background:var(--ink);color:#fff;border-radius:5px;padding:1px 6px;
+}
+.rankCard ol{display:grid;gap:8px}
+.rankCard li{
+  display:grid;grid-template-columns:20px 1fr auto;gap:9px;align-items:center;
+  font-size:13px;padding-bottom:8px;border-bottom:1px dashed #e8e4db;
+}
+.rankCard li:last-child{border-bottom:0;padding-bottom:0}
+.rankCard li .r{font-weight:800;color:#c3beb3;font-variant-numeric:tabular-nums}
+.rankCard li:nth-child(1) .r{color:var(--acid)}
+.rankCard li:nth-child(2) .r{color:var(--acid-2)}
+.rankCard li:nth-child(3) .r{color:var(--teal)}
+.rankCard li span.t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rankCard li .v{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ============ 评论 双列短评 ============ */
+.cmGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cm{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;position:relative;
+}
+.cm::before{
+  content:"“";position:absolute;right:12px;top:2px;font-size:38px;color:rgba(255,91,57,.16);font-family:Georgia,serif;
+}
+.cmHead{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.cmHead .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12.5px;font-weight:800;flex:none}
+.cmHead b{font-size:13.5px}
+.cmHead .st{font-size:12px;color:var(--acid-2);letter-spacing:1px}
+.cm p{font-size:13.4px;color:#414a52;margin:0 0 8px}
+.cm .cmeta{font-size:11.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+
+/* ============ 企业动态 / FAQ / 合作 ============ */
+.twoCol{display:grid;grid-template-columns:7fr 5fr;gap:30px;align-items:start}
+.newsList{display:grid;gap:0}
+.newsList li{
+  display:grid;grid-template-columns:82px 1fr;gap:14px;padding:13px 0;border-bottom:1px dashed #ddd8cd;
+}
+.newsList li:last-child{border-bottom:0}
+.newsList time{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.newsList h4{font-size:14.5px;margin:0 0 3px}
+.newsList p{font-size:12.8px;color:var(--muted);margin:0}
+.faq{display:grid;gap:9px}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;
+  transition:border-color .16s;
+}
+.faq details[open]{border-color:rgba(255,91,57,.5);box-shadow:0 6px 18px rgba(22,26,29,.06)}
+.faq summary{
+  cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:18px;color:var(--acid);font-weight:800;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{font-size:13px;color:#525c64;margin:9px 0 0}
+.partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.partner{
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 12px;text-align:center;
+  font-size:13px;font-weight:700;color:#3d464e;transition:transform .16s,border-color .16s;
+}
+.partner:hover{transform:translateY(-2px);border-color:var(--acid)}
+.partner span{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:3px}
+
+/* 投稿 / 联系 */
+.ctaBox{
+  background:linear-gradient(115deg,#161a1d,#2b3339 55%,#4a2318);
+  color:#f5f2ea;border-radius:18px;padding:30px;display:grid;grid-template-columns:7fr 5fr;gap:26px;align-items:center;
+}
+.ctaBox h2{font-size:clamp(20px,2.6vw,27px);color:#fff;margin-bottom:8px}
+.ctaBox p{font-size:14px;color:#c7ccd0;margin:0 0 14px}
+.ctaBox .btns{display:flex;gap:10px;flex-wrap:wrap}
+.ctaBox .btn.s{color:#fff;border-color:rgba(255,255,255,.4)}
+.ctaBox .btn.s:hover{background:rgba(255,255,255,.1)}
+.ctaBox .mini{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:16px}
+.ctaBox .mini h4{font-size:13.5px;color:#fff;margin-bottom:9px}
+.ctaBox .mini li{font-size:12.6px;color:#c7ccd0;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.16)}
+.ctaBox .mini li:last-child{border-bottom:0}
+
+/* ============ 页脚 ============ */
+footer.site{background:#101418;color:#b9c0c6;padding:44px 0 24px;font-size:13.5px}
+.fGrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer.site h4{color:#fff;font-size:14px;margin-bottom:11px}
+footer.site a:hover{color:var(--acid-2)}
+footer.site li{padding:4px 0;font-size:13px;color:#9aa3aa}
+.fBrand .logo strong{color:#fff}
+.fBrand .logo em{color:#8a939b}
+.fBrand p{font-size:12.8px;color:#8a939b;margin:12px 0 0;max-width:26em}
+.fBottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:18px;font-size:12.5px;color:#7d868e}
+
+/* ============ 弹窗 / Toast / 回顶 ============ */
+.modal{
+  position:fixed;inset:0;background:rgba(14,17,20,.6);display:none;place-items:center;z-index:200;padding:20px;
+}
+.modal.on{display:grid}
+.modal .mbox{
+  background:#fff;border-radius:16px;width:min(480px,96vw);padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.4);
+  max-height:86vh;overflow:auto;
+}
+.modal .mbox h3{margin-bottom:6px;font-size:19px}
+.modal .mbox p{font-size:13.5px;color:#525c64}
+.modal .mbox textarea,.modal .mbox input{
+  width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px;
+  font-family:inherit;margin-bottom:10px;outline:none;
+}
+.modal .mbox textarea:focus,.modal .mbox input:focus{border-color:var(--acid);box-shadow:0 0 0 3px rgba(255,91,57,.14)}
+.modal .mfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#161a1d;color:#fff;
+  padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:300;box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:18px;bottom:22px;width:44px;height:44px;border-radius:50%;border:0;
+  background:var(--ink);color:#fff;font-size:17px;display:none;place-items:center;z-index:150;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);
+}
+#toTop.on{display:grid}
+
+/* ============ 响应式 ============ */
+@media(max-width:960px){
+  nav.main,.hsearch{display:none}
+  .burger{display:grid;place-items:center;margin-left:auto}
+  .heroGrid,.focus,.deepGrid,.twoCol,.ctaBox{grid-template-columns:1fr}
+  .rankGrid{grid-template-columns:1fr}
+  .heroArt{order:-1}
+  .heroArt img{aspect-ratio:16/10}
+  .heroArt .cap{margin-right:14px}
+  .fGrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .txtlist,.authGrid,.cmGrid,.partners{grid-template-columns:1fr}
+  .vrow{grid-template-columns:1fr;gap:12px}
+  .vthumb img{aspect-ratio:16/9}
+  .vacts{margin-left:0}
+  .stats div{padding:0 14px}
+  .stats b{font-size:22px}
+  .notice{font-size:12px}
+  .notice a{display:none}
+  .fGrid{grid-template-columns:1fr}
+  section.blk{padding:32px 0}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- S1 公告条 + 页头 -->
+<div class="stick">
+  <div class="notice" role="region" aria-label="站内公告">
+    <div class="wrap">
+      <b>官方发布</b>
+      <div class="nw">
+        洞穴俱乐部 2026 冬季现场企划《石壁回响》启录<span>|</span>12 月 6 日「低频之夜」第 9 期开放报名<span>|</span>创作者扶持计划新增 20 个机位名额
+      </div>
+      <a href="#news">查看全部条目 →</a>
+    </div>
+  </div>
+  <header class="site">
+    <div class="hbar">
+      <a class="logo" href="#top" aria-label="洞穴俱乐部官网首页">
+        <span class="mark"><span></span></span>
+        <span>
+          <strong>洞穴俱乐部</strong>
+          <em>CAVE CLUB</em>
+        </span>
+      </a>
+      <nav class="main" aria-label="主导航">
+        <a href="#focus">焦点</a>
+        <a href="#videos">现场</a>
+        <a href="#deep">深度解析</a>
+        <a href="#authors">创作者</a>
+        <a href="#rank">榜单</a>
+        <a href="#comments">口碑</a>
+        <a href="#news">动态</a>
+        <a href="#faq">帮助</a>
+      </nav>
+      <div class="hsearch">
+        <span class="ico" aria-hidden="true">⌕</span>
+        <input id="q" type="search" placeholder="搜索现场 / 乐队 / 企划" autocomplete="off" aria-label="站内搜索">
+        <div class="searchpanel" id="sp" role="listbox" aria-label="搜索建议"></div>
+      </div>
+      <button class="burger" id="burger" aria-label="展开导航" aria-expanded="false">☰</button>
+    </div>
+    <div class="mobnav" id="mobnav">
+      <div class="msearch">
+        <input id="mq" type="search" placeholder="搜索洞穴俱乐部内容" aria-label="移动端搜索">
+        <button class="btn p" id="mqBtn" type="button">搜索</button>
+      </div>
+      <a href="#focus">焦点推荐</a>
+      <a href="#videos">现场影像</a>
+      <a href="#deep">深度解析</a>
+      <a href="#authors">创作者矩阵</a>
+      <a href="#rank">数据榜单</a>
+      <a href="#comments">用户口碑</a>
+      <a href="#news">企业动态</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">投稿与合作</a>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+
+<!-- S2 品牌首屏 -->
+<section class="hero">
+  <div class="wrap heroGrid">
+    <div class="heroCopy">
+      <div class="kicker">Cave Club · 官方网站</div>
+      <h1>洞穴俱乐部<span class="hl">地下音乐现场</span>与独立创作视频品牌</h1>
+      <p class="heroLead">一间把岩壁当作混响、把录像当作档案的俱乐部。我们用高清镜头记录每一次贴地的鼓点，用持续运营的社区把现场的余温留给下一位创作者。</p>
+      <p class="heroIntro">作为深耕独立音乐垂直领域的内容平台，洞穴俱乐部官网持续为乐队、DJ、声音设计师与影像作者提供正版高清的展示窗口。我们相信真实的低频会留下痕迹，也相信一份值得信赖的内容生态能陪伴创作者从第一次登台走到第一次巡演。</p>
+      <div class="stats">
+        <div><b>1,286<i>场</i></b><span>已记录现场</span></div>
+        <div><b>4.2<i>万</i></b><span>社区创作者</span></div>
+        <div><b>9.6<i>分</i></b><span>用户口碑评分</span></div>
+      </div>
+      <div class="heroBtns">
+        <a class="btn p" href="#videos">▶ 进入现场频道</a>
+        <a class="btn s" href="#join">投稿与报名</a>
+        <a class="btn a" href="#deep">阅读品牌故事</a>
+      </div>
+    </div>
+    <div class="heroArt">
+      <div class="frame" style="position:relative">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 800'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23182026'/%3E%3Cstop offset='0.55' stop-color='%23283a40'/%3E%3Cstop offset='1' stop-color='%235a2a1c'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='0.5' cy='0.42' r='0.55'%3E%3Cstop offset='0' stop-color='%23ff7a3d' stop-opacity='0.85'/%3E%3Cstop offset='1' stop-color='%23ff7a3d' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='640' height='800' fill='url(%23bg)'/%3E%3Cellipse cx='320' cy='340' rx='250' ry='250' fill='url(%23glow)'/%3E%3Cpath d='M0 640 L120 470 L210 560 L310 420 L420 570 L520 460 L640 640 L640 800 L0 800 Z' fill='%23141a1f'/%3E%3Cpath d='M0 700 L150 610 L280 690 L400 600 L520 680 L640 610 L640 800 L0 800 Z' fill='%230e1216'/%3E%3Ccircle cx='320' cy='300' r='74' fill='none' stroke='%23ffb02e' stroke-width='4' opacity='0.9'/%3E%3Ccircle cx='320' cy='300' r='104' fill='none' stroke='%23ff5b39' stroke-width='2' opacity='0.55'/%3E%3Ccircle cx='320' cy='300' r='136' fill='none' stroke='%23ffffff' stroke-width='1' opacity='0.2'/%3E%3Cg stroke='%23ffb02e' stroke-width='3' opacity='0.85'%3E%3Cline x1='250' y1='352' x2='236' y2='400'/%3E%3Cline x1='320' y1='374' x2='320' y2='430'/%3E%3Cline x1='390' y1='352' x2='404' y2='400'/%3E%3C/g%3E%3Cg fill='%23f3f1ec' opacity='0.85'%3E%3Crect x='150' y='470' width='7' height='58' rx='3.5'/%3E%3Crect x='170' y='492' width='7' height='36' rx='3.5'/%3E%3Crect x='190' y='452' width='7' height='76' rx='3.5'/%3E%3Crect x='210' y='486' width='7' height='42' rx='3.5'/%3E%3Crect x='230' y='464' width='7' height='64' rx='3.5'/%3E%3Crect x='250' y='500' width='7' height='28' rx='3.5'/%3E%3Crect x='270' y='440' width='7' height='88' rx='3.5'/%3E%3Crect x='290' y='478' width='7' height='50' rx='3.5'/%3E%3Crect x='310' y='456' width='7' height='72' rx='3.5'/%3E%3Crect x='330' y='496' width='7' height='32' rx='3.5'/%3E%3Crect x='350' y='470' width='7' height='58' rx='3.5'/%3E%3Crect x='370' y='438' width='7' height='90' rx='3.5'/%3E%3Crect x='390' y='484' width='7' height='44' rx='3.5'/%3E%3Crect x='410' y='460' width='7' height='68' rx='3.5'/%3E%3Crect x='430' y='498' width='7' height='30' rx='3.5'/%3E%3Crect x='450' y='472' width='7' height='56' rx='3.5'/%3E%3C/g%3E%3Cg fill='%23ff5b39'%3E%3Ccircle cx='112' cy='150' r='5'/%3E%3Ccircle cx='540' cy='210' r='4'/%3E%3Ccircle cx='490' cy='108' r='3'/%3E%3C/g%3E%3C/svg%3E" alt="洞穴俱乐部主视觉：岩壁洞穴内环形灯下的低频声波与舞台剪影" width="640" height="800">
+        <span class="playdot" id="heroPlay" role="button" tabindex="0" aria-label="播放洞穴俱乐部品牌短片">▶</span>
+      </div>
+      <div class="cap"><b>品牌短片 · 石壁回响</b>｜在 12 米深的旧防空洞里，我们录下了第 1,286 场现场。</div>
+    </div>
+  </div>
+</section>
+
+<!-- S3 焦点内容 门户焦点型 -->
+<section class="blk" id="focus">
+  <div class="wrap">
+    <div class="secHead">
+      <div class="t">
+        <h2>本周焦点 · 洞穴俱乐部精品内容</h2>
+        <p>由编辑组与社区共创提名的 4 组现场。重点条目配备高清主视觉，其余以文字摘要索引，方便快速定位你关心的声音。</p>
+      </div>
+      <a class="more" href="#videos">全部现场 →</a>
+    </div>
+    <div class="focus">
+      <div class="focusCard">
+        <span class="tag" style="background:rgba(255,176,46,.18);color:#ffd08a;border-color:rgba(255,176,46,.4)">本期主推企划</span>
+        <h3>《石壁回响》冬季现场录制</h3>
+        <p>把整支乐队放进洞穴深处，只留两支铝带麦克风与一台胶片机。这是一次关于空间本身作为乐器的实验，也是洞穴俱乐部原创企划的第 7 季。</p>
+        <div class="metaline">
+          <span class="tag">创作幕后</span>
+          <span class="tag">8 组乐队</span>
+          <span class="tag">更新中</span>
+        </div>
+        <div style="margin-top:16px">
+          <button class="btn a" type="button" data-submit="《石壁回响》冬季现场企划">预约观看</button>
+        </div>
+      </div>
+      <ul class="focusList">
+        <li class="fitem">
+          <span class="num">01</span>
+          <div>
+            <h4>低频之夜 第 9 期｜全女班底鼓组专场</h4>
+            <p>三支以鼓为核心的组合轮番登场，探讨节奏在狭窄空间里的挤压感。含 26 分钟幕后采访。</p>
+          </div>
+          <span class="go">预约 →</span>
+        </li>
+        <li class="fitem">
+          <span class="num">02</span>
+          <div>
+            <h4>洞穴录音课：如何在一面岩壁上录出自然混响</h4>
+            <p>从业 14 年的录音师拆解摆位、相位与吸音方案，附完整参数表与勘景攻略。</p>
+          </div>
+          <span class="go">观看 →</span>
+        </li>
+        <li class="fitem">
+          <span class="num">03</span>
+          <div>
+            <h4>城市探索｜在地铁末班车后寻找地下舞台</h4>
+            <p>镜头跟随两位独立乐手走完三座城市的非标演出空间，记录一场只有 11 位观众的演出。</p>
+          </div>
+          <span class="go">观看 →</span>
+        </li>
+        <li class="fitem">
+          <span class="num">04</span>
+          <div>
+            <h4>创作者访谈：把噪声当成一种温柔的表达</h4>
+            <p>与声音艺术家对谈 90 分钟，聊采样伦理、版权边界与洞穴俱乐部创作扶持计划的真实体验。</p>
+          </div>
+          <span class="go">阅读 →</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S3 视频区 单列图文列表 -->
+<section class="blk" id="videos">
+  <div class="wrap">
+    <div class="secHead">
+      <div class="t">
+        <h2>现场影像 · 洞穴俱乐部原创正版高清内容</h2>
+        <p>每一条现场都经授权上传与高清修复，标注完整创作者信息与数据。点赞与收藏会同步计入创作者的口碑档案。</p>
+      </div>
+      <span class="small">共 1,286 场 · 本周新增 6 场</span>
+    </div>
+
+    <div class="vlist">
+      <article class="vrow">
+        <div class="vthumb">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'%3E%3Cdefs%3E%3ClinearGradient id='a1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23141920'/%3E%3Cstop offset='1' stop-color='%233d2019'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='480' height='270' fill='url(%23a1)'/%3E%3Cg stroke='%23ff5b39' stroke-width='3' opacity='0.9'%3E%3Cpath d='M40 190 Q90 120 140 190 T240 190 T340 190 T440 190' fill='none'/%3E%3C/g%3E%3Cg stroke='%23ffb02e' stroke-width='2' opacity='0.7'%3E%3Cpath d='M40 215 Q110 160 180 215 T320 215 T440 215' fill='none'/%3E%3C/g%3E%3Ccircle cx='240' cy='96' r='30' fill='none' stroke='%23f3f1ec' stroke-width='3' opacity='0.8'/%3E%3Ccircle cx='240' cy='96' r='52' fill='none' stroke='%23f3f1ec' stroke-width='1.4' opacity='0.35'/%3E%3Cg fill='%23f3f1ec' opacity='0.75'%3E%3Crect x='326' y='70' width='6' height='52' rx='3'/%3E%3Crect x='342' y='92' width='6' height='30' rx='3'/%3E%3Crect x='358' y='58' width='6' height='64' rx='3'/%3E%3Crect x='374' y='84' width='6' height='38' rx='3'/%3E%3C/g%3E%3C/svg%3E" alt="低频之夜第9期鼓组专场封面：洞穴石壁上的声波线与环形灯" width="480" height="270">
+          <span class="dur">42:18</span>
+          <span class="pico">▶</span>
+        </div>
+        <div class="vbody">
+          <h3>低频之夜 第 9 期｜全女班底鼓组专场 完整回放</h3>
+          <p class="vsum">三支以鼓为核心的组合在洞穴主厅轮番登场。第 17 分钟的无伴奏鼓段被社区称为本季最值得戴耳机重听的一段，现场收音采用四轨分轨后期混音。</p>
+          <div class="vmeta">
+            <span class="tag">现场实录</span><span class="tag g">原创</span><span class="tag k">高清</span><span class="tag k">鼓组</span>
+          </div>
+          <div class="vdata">
+            <span class="au"><span class="av" style="background:#c93a1d">岩</span>岩层鼓手</span>
+            <span>播放 <b>12.4万</b></span>
+            <span>收藏 <b>8,206</b></span>
+            <div class="vacts">
+              <button class="iact" type="button" data-like="3412" aria-pressed="false">♡ <span class="cnt">3,412</span></button>
+              <button class="iact" type="button" data-save aria-pressed="false">☆ 收藏</button>
+              <button class="iact" type="button" data-share="低频之夜 第 9 期完整回放">↗ 分享</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="vrow">
+        <div class="vthumb">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'%3E%3Cdefs%3E%3ClinearGradient id='a2' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%2310302f'/%3E%3Cstop offset='1' stop-color='%2326443f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='480' height='270' fill='url(%23a2)'/%3E%3Cg stroke='%236fd6c4' stroke-width='2.4' opacity='0.9' fill='none'%3E%3Cpath d='M60 180 C120 90 180 240 240 150 C300 60 360 210 420 120'/%3E%3Cpath d='M60 210 C140 150 220 250 300 170 C350 120 400 190 430 160' opacity='0.5'/%3E%3C/g%3E%3Cg fill='%23e9f5f1'%3E%3Crect x='96' y='120' width='4' height='56' rx='2' opacity='0.9'/%3E%3Crect x='112' y='98' width='4' height='78' rx='2' opacity='0.9'/%3E%3Crect x='128' y='132' width='4' height='44' rx='2' opacity='0.9'/%3E%3Crect x='352' y='108' width='4' height='68' rx='2' opacity='0.9'/%3E%3Crect x='368' y='130' width='4' height='46' rx='2' opacity='0.9'/%3E%3C/g%3E%3C/svg%3E" alt="洞穴录音课封面：冷绿色调岩壁与录音波形振幅示意" width="480" height="270">
+          <span class="dur">18:36</span>
+          <span class="pico">▶</span>
+        </div>
+        <div class="vbody">
+          <h3>洞穴录音课｜在一面岩壁上录出自然混响的 5 个步骤</h3>
+          <p class="vsum">录音师带你把两支麦克风摆进洞体三次不同深度，实测混响时间从 0.8 秒到 3.4 秒的变化。附带可直接下载的摆位图与参数表，适合有基础的现场录制者。</p>
+          <div class="vmeta">
+            <span class="tag g">教程干货</span><span class="tag">录音</span><span class="tag k">攻略</span>
+          </div>
+          <div class="vdata">
+            <span class="au"><span class="av" style="background:#1f6f6b">听</span>听岩录音师</span>
+            <span>播放 <b>6.8万</b></span>
+            <span>收藏 <b>5,914</b></span>
+            <div class="vacts">
+              <button class="iact" type="button" data-like="2288" aria-pressed="false">♡ <span class="cnt">2,288</span></button>
+              <button class="iact" type="button" data-save aria-pressed="false">☆ 收藏</button>
+              <button class="iact" type="button" data-share="洞穴录音课：自然混响的 5 个步骤">↗ 分享</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- 其余 4 项文字列表 -->
+    <div class="txtlist">
+      <article class="txtitem">
+        <h3>城市探索｜三座城市的非标演出空间</h3>
+        <p>跟随两位独立乐手在旧仓库、地下车库与废弃泳池完成三场小规模演出，全程手持拍摄。</p>
+        <div class="row"><span class="tag k">城市探索</span><span>拾光影像</span><span>播放 3.1 万</span><span>收藏 2,140</span></div>
+        <div class="vacts" style="margin-top:8px">
+          <button class="iact" type="button" data-like="1024" aria-pressed="false">♡ <span class="cnt">1,024</span></button>
+          <button class="iact" type="button" data-save aria-pressed="false">☆ 收藏</button>
+        </div>
+      </article>
+      <article class="txtitem">
+        <h3>人物访谈｜把噪声当成一种温柔的表达</h3>
+        <p>90 分钟对谈，聊采样伦理、版权授权与创作者扶持计划，几次沉默也被保留在成片里。</p>
+        <div class="row"><span class="tag g">人物访谈</span><span>午夜编曲人</span><span>播放 2.6 万</span><span>收藏 1,873</span></div>
+        <div class="vacts" style="margin-top:8px">
+          <button class="iact" type="button" data-like="864" aria-pressed="false">♡ <span class="cnt">864</span></button>
+          <button class="iact" type="button" data-save aria-pressed="false">☆ 收藏</button>
+        </div>
+      </article>
+      <article class="txtitem">
+        <h3>创作幕后｜一场只有 11 位观众的演出如何成片</h3>
+        <p>从勘景、布线到调色，完整拆解洞穴俱乐部小现场团队的四天工作流。</p>
+        <div class="row"><span class="tag">创作幕后</span><span>暗房剪辑师</span><span>播放 4.4 万</span><span>收藏 3,602</span></div>
+        <div class="vacts" style="margin-top:8px">
+          <button class="iact" type="button" data-like="1590" aria-pressed="false">♡ <span class="cnt">1,590</span></button>
+          <button class="iact" type="button" data-save aria-pressed="false">☆ 收藏</button>
+        </div>
+      </article>
+      <article class="txtitem">
+        <h3>知识科普｜为什么洞穴里的低频听起来更"重"</h3>
+        <p>用五组对照实验解释驻波、边界增益与感知响度，配简笔动画与现场录音片段。</p>
+        <div class="row"><span class="tag g">知识科普</span><span>洞穴声学组</span><span>播放 5.7 万</span><span>收藏 4,318</span></div>
+        <div class="vacts" style="margin-top:8px">
+          <button class="iact" type="button" data-like="2016" aria-pressed="false">♡ <span class="cnt">2,016</span></button>
+          <button class="iact" type="button" data-save aria-pressed="false">☆ 收藏</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- S4 深度解析 品牌故事 + 关键词解析 -->
+<section class="blk" id="deep">
+  <div class="wrap">
+    <div class="secHead">
+      <div class="t">
+        <h2>深度解析 · 洞穴俱乐部为什么值得信赖</h2>
+        <p>从一间防空洞到持续运营的视频品牌，我们把"现场"拆成可被看见、可被检索、可被尊重的三层结构。</p>
+      </div>
+      <a class="more" href="#join">企业简介与合作 →</a>
+    </div>
+    <div class="deepGrid">
+      <article>
+        <h3>关键词解析一：洞穴俱乐部是什么样的品牌</h3>
+        <p>洞穴俱乐部首先是一个物理空间：位于旧防空洞改造的演出厅，层高 6 米，主厅能容纳 220 人站立。其次它是一家持续运营的视频品牌，官网把每一场现场都整理成可检索的档案条目，包含曲目单、乐手署名、录音参数与授权范围。很多第一次来到官网的观众会以为这里只是演出排期表，实际上它更接近一座声音图书馆——我们保存的不只是画面，还有当时的温度、湿度、观众人数与一次鼓手忘带的备用鼓棒。</p>
+        <p>作为垂直领域的内容平台，洞穴俱乐部没有把自己做成泛娱乐的流量入口。我们更在意"这一场是否被完整地记录下来"，而不是"这一条能不能上热门"。因此在官网的任何板块里，你看到的播放、收藏与口碑数据都是真实的社区反馈，不做虚高处理，也不购买外部曝光。用户至上的原则在这里体现为：先保证创作者署名与版权信息完整，再谈传播效果。</p>
+
+        <h3>关键词解析二：原创正版高清为什么是底线</h3>
+        <p>洞穴俱乐部的所有现场影像均与演出者签署影像授权，涵盖线上播放、片段引用与二次创作边界。我们会在每条视频下方标注可引用的时长与用途，并给出明确的联系渠道，方便教学、评论与混剪作者合规使用。这一套流程看起来繁琐，却是品牌能被行业长期信任的原因——独立音乐现场最常见的争议，往往不是作品不够好，而是署名被抹掉、片段被随手搬运。</p>
+        <p>高清不是一句口号。主厅固定机位采用 4K 录制，特写机位以高帧率保留鼓皮震动，收音端按乐器类型分轨，后期混音由洞穴俱乐部的常驻工程师完成。对于资源有限的年轻乐队，我们提供免费的现场录音与基础修复支持，让"第一次正式留下作品"不再是一件昂贵的事。这也是我们坚持原创与正版的现实理由：只有把起点做扎实，后续的传播才有意义。</p>
+
+        <h3>关键词解析三：社区与内容生态如何持续运转</h3>
+        <p>洞穴俱乐部的社区由三类人组成：演出者、影像作者与常来现场的观众。我们为每一类人都留了入口——演出者可以提交专场报名，影像作者可以申请机位与素材授权，观众可以投稿短评、发起专题投票，甚至参与年度口碑榜单的提名。内容生态不是平台单方面供给内容，而是让三方在同一个档案库里留下痕迹。</p>
+        <p>为了维持这种运转，我们设立了创作者扶持计划：每季度开放 20 个机位名额，提供设备借用、剪辑指导与官网首页推荐位。计划运行三年，已有 47 位创作者从"拍朋友演出"走到"独立完成整场纪录"。我们也在动态里公开每次计划的入选名单与作品去向，接受社区监督。匠心与创新在这里并不抽象，它就是把每一条授权、每一次署名、每一帧画面都认真对待。</p>
+
+        <h3>关键词解析四：企业、品牌与影响力的现实关系</h3>
+        <p>洞穴俱乐部是一家规模不大的企业，但它承担的社会责任并不轻。我们与三所本地高校的声音相关专业建立长期合作，为学生提供现场录音实习岗位；每年冬季的公益场次不设门票，改为向社区捐赠乐器维护基金。品牌故事被写进官网，不是为了自我感动，而是为了让后来的合作方与我们能用同一套语言讨论边界。</p>
+        <p>影响力在洞穴俱乐部看来是双向的：一方面它让独立乐队获得更专业的影像资料，另一方面它也让观众的注意力被更有耐心的内容承接。我们不追求每条内容都爆，但追求每一条内容都对得起被记录的那一刻。陪伴、真实、温暖与力量，这些词在官网上不是装饰，它们对应着具体的排期、署名与售后反馈机制。</p>
+      </article>
+      <aside class="deepSide">
+        <figure>
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 400'%3E%3Cdefs%3E%3ClinearGradient id='d1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2320262b'/%3E%3Cstop offset='1' stop-color='%23101418'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='500' height='400' fill='url(%23d1)'/%3E%3Cpath d='M0 300 Q125 210 250 290 T500 250 L500 400 L0 400 Z' fill='%232c2419'/%3E%3Cg stroke='%23ffb02e' stroke-width='3' opacity='0.85' fill='none'%3E%3Cpath d='M60 120 L140 120 L110 190 L200 190'/%3E%3Cpath d='M260 110 L330 110 L300 180 L390 180'/%3E%3C/g%3E%3Cg fill='%23ff5b39'%3E%3Ccircle cx='140' cy='120' r='7'/%3E%3Ccircle cx='330' cy='110' r='7'/%3E%3C/g%3E%3Cg fill='%23f3f1ec' opacity='0.7'%3E%3Crect x='70' y='300' width='8' height='54' rx='4'/%3E%3Crect x='88' y='322' width='8' height='32' rx='4'/%3E%3Crect x='106' y='286' width='8' height='68' rx='4'/%3E%3Crect x='124' y='312' width='8' height='42' rx='4'/%3E%3Crect x='142' y='296' width='8' height='58' rx='4'/%3E%3C/g%3E%3Ctext x='250' y='60' font-family='Arial' font-size='22' fill='%23f3f1ec' opacity='0.8' text-anchor='middle' letter-spacing='6'%3ECA VE CLUB%3C/text%3E%3C/svg%3E" alt="洞穴俱乐部品牌解析配图：防空洞剖面与信号线路示意" width="500" height="400">
+          <figcaption>防空洞改造剖面：主厅、录播间与观众动线的三层结构。</figcaption>
+        </figure>
+        <div class="klist">
+          <h4>我们长期坚持的四件事</h4>
+          <ul>
+            <li>每条现场视频均标注完整授权范围与可引用时长</li>
+            <li>录音与后期由常驻工程师完成，不做贴片式处理</li>
+            <li>创作者扶持计划每季公开入选名单与作品去向</li>
+            <li>公益场次不设门票，收益进入乐器维护基金</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- S5 创作者矩阵 双列简介 -->
+<section class="blk" id="authors">
+  <div class="wrap">
+    <div class="secHead">
+      <div class="t">
+        <h2>创作者矩阵 · 洞穴俱乐部社区的核心力量</h2>
+        <p>他们在这里记录、剪辑、混音、写作，也在这里被看见。每位创作者都有独立的作品档案与口碑页。</p>
+      </div>
+      <span class="small">已认证创作者 4.2 万人</span>
+    </div>
+    <div class="authGrid">
+      <article class="author">
+        <span class="av" style="background:linear-gradient(135deg,#c93a1d,#ff8a3d)">岩</span>
+        <div>
+          <h3>岩层鼓手 <span class="tag">认证</span></h3>
+          <div class="field">擅长：鼓组现场 / 节奏拆解</div>
+          <p>鼓手出身，2019 年起在洞穴俱乐部承担鼓组现场录制与教学。喜欢把复杂节奏拆成可以跟着拍手的三段式，镜头前话不多，但每次示范都会多录一条慢速版给初学者。相信低频能让人重新听见自己的心跳。</p>
+          <div class="anums"><span>作品 <b>86</b></span><span>粉丝 <b>7.3 万</b></span><span>口碑 <b>9.7</b></span></div>
+          <div style="margin-top:8px"><button class="alink" type="button" data-author="岩层鼓手｜鼓手出身，负责鼓组现场录制与教学，代表作《低频之夜》系列，作品 86 条，粉丝 7.3 万。">查看创作者档案 →</button></div>
+        </div>
+      </article>
+      <article class="author">
+        <span class="av" style="background:linear-gradient(135deg,#175a56,#39a09a)">听</span>
+        <div>
+          <h3>听岩录音师 <span class="tag g">资深</span></h3>
+          <div class="field">擅长：现场录音 / 声学实验</div>
+          <p>从业 14 年的现场录音师，主导洞穴俱乐部全部高清现场的收音方案。擅长在不打扰表演的前提下完成分轨，常把勘景笔记整理成可下载的攻略。对混响的耐心近乎固执，认为好的录音应当让人忘记设备的存在。</p>
+          <div class="anums"><span>作品 <b>64</b></span><span>粉丝 <b>5.8 万</b></span><span>口碑 <b>9.8</b></span></div>
+          <div style="margin-top:8px"><button class="alink" type="button" data-author="听岩录音师｜从业 14 年的现场录音师，主导洞穴俱乐部收音方案，代表作《洞穴录音课》系列，作品 64 条，粉丝 5.8 万。">查看创作者档案 →</button></div>
+        </div>
+      </article>
+      <article class="author">
+        <span class="av" style="background:linear-gradient(135deg,#2b3f6b,#5b7fc7)">拾</span>
+        <div>
+          <h3>拾光影像 <span class="tag">新锐</span></h3>
+          <div class="field">擅长：城市探索 / 手持记录</div>
+          <p>一支两人的影像小组，专拍非标演出空间。习惯只带一台机身和两支定焦，用手持跟随替代多机位调度。作品里常有大量环境声与呼吸声，被社区形容为"能闻到场地味道的纪录片"。正在筹备西南地区的空间走访计划。</p>
+          <div class="anums"><span>作品 <b>41</b></span><span>粉丝 <b>3.4 万</b></span><span>口碑 <b>9.5</b></span></div>
+          <div style="margin-top:8px"><button class="alink" type="button" data-author="拾光影像｜两人影像小组，专拍非标演出空间，代表作《城市探索》系列，作品 41 条，粉丝 3.4 万。">查看创作者档案 →</button></div>
+        </div>
+      </article>
+      <article class="author">
+        <span class="av" style="background:linear-gradient(135deg,#6b3f7a,#b06fc2)">午</span>
+        <div>
+          <h3>午夜编曲人 <span class="tag">认证</span></h3>
+          <div class="field">擅长：人物访谈 / 采样创作</div>
+          <p>编曲与访谈双线创作者，喜欢在深夜录音棚里做长对话。提问直接但不冒犯，常把对方的一句口头禅留进成片作为章节标记。关注采样伦理与版权边界，是洞穴俱乐部创作者扶持计划的首批参与者之一。</p>
+          <div class="anums"><span>作品 <b>58</b></span><span>粉丝 <b>4.9 万</b></span><span>口碑 <b>9.6</b></span></div>
+          <div style="margin-top:8px"><button class="alink" type="button" data-author="午夜编曲人｜编曲与访谈双线创作者，关注采样伦理与版权边界，代表作《把噪声当成温柔》，作品 58 条，粉丝 4.9 万。">查看创作者档案 →</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- S6 数据榜单 -->
+<section class="blk" id="rank">
+  <div class="wrap">
+    <div class="secHead">
+      <div class="t">
+        <h2>数据榜单 · 洞穴俱乐部社区真实热度</h2>
+        <p>榜单按播放、收藏与口碑综合计算，每周一更新。排名不代表评价高低，只是记录这一周谁被更多人听见。</p>
+      </div>
+      <span class="small">统计周期：11.24 – 11.30</span>
+    </div>
+    <div class="rankGrid">
+      <div class="rankCard">
+        <h3><span class="badge">热</span>本周热度榜</h3>
+        <ol>
+          <li><span class="r">1</span><span class="t">低频之夜 第 9 期 完整回放</span><span class="v">12.4万</span></li>
+          <li><span class="r">2</span><span class="t">洞穴录音课：自然混响 5 步</span><span class="v">6.8万</span></li>
+          <li><span class="r">3</span><span class="t">为什么洞穴低频听起来更重</span><span class="v">5.7万</span></li>
+          <li><span class="r">4</span><span class="t">只有 11 位观众的演出成片记</span><span class="v">4.4万</span></li>
+          <li><span class="r">5</span><span class="t">三座城市的非标演出空间</span><span class="v">3.1万</span></li>
+        </ol>
+      </div>
+      <div class="rankCard">
+        <h3><span class="badge" style="background:#1f6f6b">新</span>新人榜</h3>
+        <ol>
+          <li><span class="r">1</span><span class="t">灰岩采样室</span><span class="v">新晋</span></li>
+          <li><span class="r">2</span><span class="t">夜班调音台</span><span class="v">新晋</span></li>
+          <li><span class="r">3</span><span class="t">回声音乐小组</span><span class="v">新晋</span></li>
+          <li><span class="r">4</span><span class="t">洞壁手作</span><span class="v">新晋</span></li>
+          <li><span class="r">5</span><span class="t">慢速重拍</span><span class="v">新晋</span></li>
+        </ol>
+      </div>
+      <div class="rankCard">
+        <h3><span class="badge" style="background:#c93a1d">口</span>口碑榜</h3>
+        <ol>
+          <li><span class="r">1</span><span class="t">听岩录音师</span><span class="v">9.8</span></li>
+          <li><span class="r">2</span><span class="t">岩层鼓手</span><span class="v">9.7</span></li>
+          <li><span class="r">3</span><span class="t">午夜编曲人</span><span class="v">9.6</span></li>
+          <li><span class="r">4</span><span class="t">拾光影像</span><span class="v">9.5</span></li>
+          <li><span class="r">5</span><span class="t">暗房剪辑师</span><span class="v">9.4</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S6 用户评价 双列短评 -->
+<section class="blk" id="comments">
+  <div class="wrap">
+    <div class="secHead">
+      <div class="t">
+        <h2>社区口碑 · 他们如何评价洞穴俱乐部</h2>
+        <p>来自现场观众、合作乐队与影像作者的公开反馈。我们不做筛选式展示，只做必要的隐私处理。</p>
+      </div>
+      <span class="small">综合评分 9.6 / 10 · 3,218 条评价</span>
+    </div>
+    <div class="cmGrid">
+      <article class="cm">
+        <div class="cmHead"><span class="av" style="background:#c93a1d">阿</span><b>阿岩的耳机</b><span class="st">★★★★★</span></div>
+        <p>第一次在官网看完整回放，才发现原来现场收音能这么干净。第 17 分钟那段鼓我反复听了四遍，戴耳机和不戴完全是两场演出。</p>
+        <div class="cmeta"><span>评价《低频之夜 第 9 期》</span><span>11 月 28 日</span></div>
+      </article>
+      <article class="cm">
+        <div class="cmHead"><span class="av" style="background:#1f6f6b">林</span><b>林间调音</b><span class="st">★★★★★</span></div>
+        <p>作为同行，我特别认可他们把录音参数公开出来。摆位图我直接打印贴在工作室墙上，照着做第二天的排练录音就好了很多。</p>
+        <div class="cmeta"><span>评价《洞穴录音课》</span><span>11 月 26 日</span></div>
+      </article>
+      <article class="cm">
+        <div class="cmHead"><span class="av" style="background:#6b3f7a">周</span><b>周末不睡</b><span class="st">★★★★☆</span></div>
+        <p>内容是真的好，就是希望移动端能加个离线下载。地铁里信号不稳，想通勤路上看回放有点卡，其他都很满意。</p>
+        <div class="cmeta"><span>评价官网体验</span><span>11 月 25 日</span></div>
+      </article>
+      <article class="cm">
+        <div class="cmHead"><span class="av" style="background:#2b3f6b">小</span><b>小满拍片</b><span class="st">★★★★★</span></div>
+        <p>投稿过两次，编辑回复都很具体，不是模板。第二次改完剪辑节奏真的顺了不少。扶持计划的机位名额对我这种学生作者太重要了。</p>
+        <div class="cmeta"><span>评价创作者扶持计划</span><span>11 月 24 日</span></div>
+      </article>
+      <article class="cm">
+        <div class="cmHead"><span class="av" style="background:#8a5a1d">老</span><b>老周在现场</b><span class="st">★★★★★</span></div>
+        <p>去了七年洞穴俱乐部，从只有 30 个人的场子到现在要提前报名。官网把每一场的曲目单都留着，翻旧条目像翻自己的日记。</p>
+        <div class="cmeta"><span>评价品牌陪伴</span><span>11 月 22 日</span></div>
+      </article>
+      <article class="cm">
+        <div class="cmHead"><span class="av" style="background:#3f6b4a">乐</span><b>乐队的鼓棒</b><span class="st">★★★★☆</span></div>
+        <p>授权流程写得清楚，我们乐队第一次签影像授权没有踩坑。唯一建议是片段引用的申请能不能再快一点，赶作业的时候有点急。</p>
+        <div class="cmeta"><span>评价版权与授权</span><span>11 月 21 日</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- S7 企业动态 + FAQ -->
+<section class="blk" id="news">
+  <div class="wrap">
+    <div class="twoCol">
+      <div>
+        <div class="secHead">
+          <div class="t">
+            <h2>企业动态 · 洞穴俱乐部官方发布</h2>
+            <p>排期调整、企划进度与合作公告，第一时间在这里更新。</p>
+          </div>
+        </div>
+        <ul class="newsList">
+          <li>
+            <time>2026-12-01</time>
+            <div>
+              <h4>《石壁回响》冬季现场企划正式启录</h4>
+              <p>8 组乐队已完成勘景，首批 3 场将于 12 月 6 日进入洞穴主厅录制，官网同步开放预约观看。</p>
+            </div>
+          </li>
+          <li>
+            <time>2026-11-29</time>
+            <div>
+              <h4>创作者扶持计划新增 20 个机位名额</h4>
+              <p>面向在校生与转型作者开放，含设备借用、剪辑指导与官网推荐位，报名截止 12 月 15 日。</p>
+            </div>
+          </li>
+          <li>
+            <time>2026-11-26</time>
+            <div>
+              <h4>官网播放器完成高清修复升级</h4>
+              <p>全部 1,286 场现场回放支持多码率切换，历史低码率条目已重新转码，收藏与点赞数据保留。</p>
+            </div>
+          </li>
+          <li>
+            <time>2026-11-22</time>
+            <div>
+              <h4>与三所高校声音专业达成实习合作</h4>
+              <p>每学期提供 6 个现场录音实习岗位，参与洞穴俱乐部真实项目并署名。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div id="faq">
+        <div class="secHead">
+          <div class="t">
+            <h2>常见问题 · 洞穴俱乐部帮助中心</h2>
+          </div>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>如何在官网观看完整现场回放？</summary>
+            <p>进入"现场影像"频道选择条目即可观看，无需注册。收藏、点赞与投稿需登录社区账号，账号与官网通用。</p>
+          </details>
+          <details>
+            <summary>影像素材可以用于教学或混剪吗？</summary>
+            <p>可以，但需遵守每条视频下方标注的授权范围。教学用途通常允许 90 秒以内片段，混剪需在成片中保留作者署名与来源说明。</p>
+          </details>
+          <details>
+            <summary>乐队如何报名洞穴俱乐部的专场？</summary>
+            <p>通过"投稿与报名"入口提交乐队简介、三首现场录音与可演出时段。编辑组会在 10 个工作日内回复，公益场次单独评选。</p>
+          </details>
+          <details>
+            <summary>创作者扶持计划的评选标准是什么？</summary>
+            <p>主要看作品完成度、对现场的记录意愿与可持续性，不唯粉丝量。入选名单与作品去向会在企业动态中公开。</p>
+          </details>
+          <details>
+            <summary>现场视频为什么有时听不到观众声？</summary>
+            <p>部分企划采用分轨后期混音，观众声按需要保留或降低。原始环境声版本可在条目详情页的"另存版本"中查看。</p>
+          </details>
+          <details>
+            <summary>是否支持离线下载？</summary>
+            <p>授权创作者可下载素材用于后期；普通观众暂只支持在线观看与收藏，离线缓存功能正在开发。</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S7 合作品牌 + 投稿入口 -->
+<section class="blk" id="join">
+  <div class="wrap">
+    <div class="secHead">
+      <div class="t">
+        <h2>合作与投稿 · 加入洞穴俱乐部的下一场</h2>
+        <p>我们与设备、场地、教育机构长期合作，也向所有认真记录现场的人开放投稿入口。</p>
+      </div>
+    </div>
+    <div class="ctaBox">
+      <div>
+        <h2>把你的现场交给洞穴俱乐部</h2>
+        <p>无论是乐队、影像作者还是空间主理人，都可以通过官方入口提交合作意向。我们提供高清录制、正版授权与社区推广，也愿意听你提出新的合作方式。</p>
+        <div class="btns">
+          <button class="btn a" type="button" data-submit="合作与投稿申请">立即投稿 / 报名</button>
+          <button class="btn s" type="button" data-share="洞穴俱乐部合作与投稿入口">分享给朋友</button>
+        </div>
+      </div>
+      <div class="mini">
+        <h4>合作品牌与伙伴</h4>
+        <ul>
+          <li>岩石音频设备 · 现场麦克风支持</li>
+          <li>旧城文化空间联盟 · 场地联动</li>
+          <li>南方声音学院 · 实习与教学合作</li>
+          <li>慢速唱片 · 实体发行合作</li>
+          <li>夜行影像器材 · 机位设备借用</li>
+        </ul>
+      </div>
+    </div>
+    <div class="partners">
+      <div class="partner">岩石音频<span>设备支持</span></div>
+      <div class="partner">旧城文化空间<span>场地联动</span></div>
+      <div class="partner">南方声音学院<span>教育合作</span></div>
+      <div class="partner">慢速唱片<span>实体发行</span></div>
+      <div class="partner">夜行影像器材<span>器材借用</span></div>
+      <div class="partner">洞穴公益基金<span>社会责任</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- S8 页脚 -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fGrid">
+      <div class="fBrand">
+        <a class="logo" href="#top" aria-label="返回洞穴俱乐部官网顶部">
+          <span class="mark"><span></span></span>
+          <span>
+            <strong>洞穴俱乐部</strong>
+            <em>CAVE CLUB</em>
+          </span>
+        </a>
+        <p>洞穴俱乐部官方网站 · 版权所有。我们是一家深耕地下音乐现场的垂直视频品牌，持续运营原创正版高清内容，与创作者共同成长。</p>
+      </div>
+      <div>
+        <h4>内容频道</h4>
+        <ul>
+          <li><a href="#videos">现场影像</a></li>
+          <li><a href="#deep">深度解析</a></li>
+          <li><a href="#rank">数据榜单</a></li>
+          <li><a href="#comments">社区口碑</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于我们</h4>
+        <ul>
+          <li><a href="#deep">品牌故事</a></li>
+          <li><a href="#news">企业动态</a></li>
+          <li><a href="#authors">创作者矩阵</a></li>
+          <li><a href="#join">合作与投稿</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>合作邮箱：hello@caveclub.example</li>
+          <li>媒体咨询：press@caveclub.example</li>
+          <li>办公地址：旧城防空洞文化区 3 号门</li>
+          <li>开放时间：每周三至周日 16:00–24:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fBottom">
+      <span>© 2026 洞穴俱乐部 CAVE CLUB 官方网站 · 持续运营中</span>
+      <span>内容授权登记号：CC-2026-1286 · 备案号：示例备 20260001 号</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 弹窗 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <h3 id="mTitle">投稿与报名</h3>
+    <p id="mDesc">请留下联系方式与简要说明，洞穴俱乐部编辑组会在 10 个工作日内回复。</p>
+    <div id="mFields">
+      <input type="text" id="mName" placeholder="你的称呼 / 乐队名" aria-label="称呼">
+      <input type="text" id="mContact" placeholder="邮箱或社交账号" aria-label="联系方式">
+      <textarea id="mText" rows="3" placeholder="简要说明：现场类型、可演出时段或创作方向" aria-label="说明"></textarea>
+    </div>
+    <div class="mfoot">
+      <button class="btn s" type="button" id="mClose">取消</button>
+      <button class="btn p" type="button" id="mSend">提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 2200);
+  }
+
+  /* ---------- 移动端导航 ---------- */
+  var burger = document.getElementById('burger');
+  var mobnav = document.getElementById('mobnav');
+  burger.addEventListener('click', function(){
+    var open = mobnav.classList.toggle('on');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  mobnav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mobnav.classList.remove('on');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    });
+  });
+
+  /* ---------- 搜索建议与筛选反馈 ---------- */
+  var data = [
+    {t:'低频之夜 第 9 期 完整回放', k:'现场实录'},
+    {t:'洞穴录音课：自然混响 5 个步骤', k:'教程干货'},
+    {t:'《石壁回响》冬季现场企划', k:'专题企划'},
+    {t:'城市探索：三座城市的非标演出空间', k:'城市探索'},
+    {t:'人物访谈：把噪声当成温柔的表达', k:'人物访谈'},
+    {t:'为什么洞穴里的低频听起来更重', k:'知识科普'},
+    {t:'创作者扶持计划报名说明', k:'官方发布'},
+    {t:'岩层鼓手 创作者档案', k:'创作者'},
+    {t:'听岩录音师 创作者档案', k:'创作者'},
+    {t:'本周热度榜 / 新人榜 / 口碑榜', k:'数据榜单'}
+  ];
+  var q = document.getElementById('q');
+  var sp = document.getElementById('sp');
+  function renderSuggest(kw){
+    kw = (kw || '').trim();
+    var list = kw ? data.filter(function(d){ return d.t.indexOf(kw) > -1 || d.k.indexOf(kw) > -1; }) : data.slice(0,6);
+    if(!list.length){
+      sp.innerHTML = '<p>没有找到相关内容，试试"录音""鼓组""企划"。</p>';
+    } else {
+      sp.innerHTML = '<p>共 ' + list.length + ' 条相关内容</p><ul>' +
+        list.map(function(d){
+          var t = kw ? d.t.split(kw).join('<b>' + kw + '</b>') : d.t;
+          return '<li data-t="' + d.t + '">' + t + ' <span class="small">· ' + d.k + '</span></li>';
+        }).join('') + '</ul>';
+    }
+    sp.classList.add('on');
+  }
+  q.addEventListener('focus', function(){ renderSuggest(q.value); });
+  q.addEventListener('input', function(){ renderSuggest(q.value); });
+  q.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      var kw = q.value.trim();
+      sp.classList.remove('on');
+      jumpByKeyword(kw);
+    }
+  });
+  document.addEventListener('click', function(e){
+    if(!sp.contains(e.target) && e.target !== q) sp.classList.remove('on');
+  });
+  sp.addEventListener('click', function(e){
+    var li = e.target.closest('li');
+    if(!li) return;
+    var t = li.getAttribute('data-t');
+    q.value = t;
+    sp.classList.remove('on');
+    showToast('已定位：' + t);
+    jumpByKeyword(t);
+  });
+  function jumpByKeyword(kw){
+    if(!kw){ showToast('请输入关键词，例如"录音"或"鼓组"'); return; }
+    var hit = data.filter(function(d){ return d.t.indexOf(kw) > -1 || d.k.indexOf(kw) > -1; });
+    if(hit.length){
+      showToast('找到 ' + hit.length + ' 条与"' + kw + '"相关的内容');
+      var target = document.getElementById('videos');
+      if(target) target.scrollIntoView({behavior:'smooth'});
+    } else {
+      showToast('暂未收录"' + kw + '"，可到投稿入口告诉我们');
+    }
+  }
+  var mq = document.getElementById('mq');
+  var mqBtn = document.getElementById('mqBtn');
+  if(mqBtn){
+    mqBtn.addEventListener('click', function(){
+      var kw = mq.value.trim();
+      jumpByKeyword(kw);
+      mobnav.classList.remove('on');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    });
+  }
+
+  /* ---------- 点赞 / 收藏 ---------- */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-like'), 10);
+    var cnt = btn.querySelector('.cnt');
+    var on = false;
+    btn.addEventListener('click', function(){
+      on = !on;
+      btn.classList.toggle('liked', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      cnt.textContent = (on ? base + 1 : base).toLocaleString('en-US');
+      if(on) showToast('已点赞，感谢你的社区反馈');
+    });
+  });
+  document.querySelectorAll('[data-save]').forEach(function(btn){
+    var on = false;
+    btn.addEventListener('click', function(){
+      on = !on;
+      btn.classList.toggle('saved', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏，可在个人档案查看' : '已取消收藏');
+    });
+  });
+
+  /* ---------- 分享 / 复制链接 ---------- */
+  document.querySelectorAll('[data-share]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var title = btn.getAttribute('data-share') || '洞穴俱乐部';
+      var link = location.href.split('#')[0];
+      var text = title + ' · 洞穴俱乐部官方网站';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text + ' ' + link).then(function(){
+          showToast('链接已复制，可分享到微信 / 微博');
+        }).catch(function(){
+          showToast('分享内容：' + text);
+        });
+      } else {
+        showToast('分享内容：' + text);
+      }
+    });
+  });
+
+  /* ---------- 作者档案弹窗 ---------- */
+  var modal = document.getElementById('modal');
+  var mTitle = document.getElementById('mTitle');
+  var mDesc = document.getElementById('mDesc');
+  var mFields = document.getElementById('mFields');
+  var mSend = document.getElementById('mSend');
+  var mClose = document.getElementById('mClose');
+  var currentMode = 'form';
+  var submitItem = '';
+
+  document.querySelectorAll('[data-author]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      currentMode = 'author';
+      submitItem = '';
+      mTitle.textContent = '创作者档案';
+      mDesc.textContent = btn.getAttribute('data-author');
+      mFields.style.display = 'none';
+      mSend.style.display = 'none';
+      modal.classList.add('on');
+    });
+  });
+  document.querySelectorAll('[data-submit]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      currentMode = 'form';
+      submitItem = btn.getAttribute('data-submit') || '';
+      mTitle.textContent = '投稿与报名';
+      mDesc.textContent = '当前意向：' + submitItem + '。请留下联系方式与简要说明，编辑组会在 10 个工作日内回复。';
+      mFields.style.display = 'block';
+      mSend.style.display = 'inline-flex';
+      modal.classList.add('on');
+    });
+  });
+  function closeModal(){ modal.classList.remove('on'); }
+  mClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  mSend.addEventListener('click', function(){
+    var n = document.getElementById('mName').value.trim();
+    var c = document.getElementById('mContact').value.trim();
+    if(!n || !c){
+      showToast('请填写称呼与联系方式');
+      return;
+    }
+    closeModal();
+    showToast('提交成功，我们会在 10 个工作日内回复');
+    document.getElementById('mName').value = '';
+    document.getElementById('mContact').value = '';
+    document.getElementById('mText').value = '';
+  });
+
+  /* ---------- 品牌短片播放提示 ---------- */
+  var heroPlay = document.getElementById('heroPlay');
+  function playHint(){
+    showToast('品牌短片《石壁回响》将在 12 月 6 日上线');
+  }
+  heroPlay.addEventListener('click', playHint);
+  heroPlay.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); playHint(); }
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('on', window.scrollY > 560);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+                                 </html>
